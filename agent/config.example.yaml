@@ -1,0 +1,28 @@
+# Конфигурация Sollarix Log Agent
+# Скопируй в config.yaml и заполни
+
+# Путь к latest.log Minecraft клиента
+# Пример для стандартного .minecraft:
+log_path: "C:/Users/ИМЯ_ПОЛЬЗОВАТЕЛЯ/AppData/Roaming/.minecraft/logs/latest.log"
+
+# URL бэкенда на VPS (без слеша в конце)
+backend_url: "http://localhost:8000"
+
+# API Key для аутентификации на бэкенде (должен совпадать с AGENT_API_KEY в .env)
+api_key: "my-agent-key-change-me"
+
+# Настройки отправки
+send:
+  # Таймаут HTTP запроса (секунды)
+  timeout: 10
+  # Кол-во повторов при ошибке
+  retries: 3
+  # Задержка между повторами (секунды)
+  retry_delay: 2.0
+  # Макс. размер буфера событий (если бэкенд недоступен)
+  buffer_size: 1000
+
+# Логирование
+logging:
+  level: "INFO"   # DEBUG / INFO / WARNING / ERROR
+  file: "agent.log"  # null чтобы только в консоль

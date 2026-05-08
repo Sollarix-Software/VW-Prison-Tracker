@@ -1,0 +1,24 @@
+# Sollarix Log Agent — конфиг
+# Готов к запуску, заполни backend_url и api_key
+
+# Путь к latest.log
+log_path: "C:/Users/viles/AppData/Roaming/.vimeworld/minigames_new_anticheat/logs/latest.log"
+
+# URL бэкенда на VPS (без слеша в конце)
+# Замени на свой домен!
+backend_url: "https://sollarix.su"
+
+# API Key — должен совпадать с AGENT_API_KEY в .env на VPS
+api_key: "D6iB5gN3oHyuRjrpLIWKZQ3GKyWjaNP"
+
+# Настройки отправки
+send:
+  timeout: 10
+  retries: 3
+  retry_delay: 2.0
+  buffer_size: 1000
+
+# Логирование
+logging:
+  level: "INFO"
+  file: "agent.log"   # лог рядом с exe, null = только консоль

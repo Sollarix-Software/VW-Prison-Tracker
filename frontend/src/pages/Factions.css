@@ -1,0 +1,213 @@
+/* ──── Factions Page ──────────────────────────────────────────── */
+
+.factions-total-card {
+  padding: 20px 28px;
+  text-align: center;
+  min-width: 140px;
+}
+.factions-total-num {
+  font-size: 36px;
+  font-weight: 800;
+  color: var(--accent-purple);
+  line-height: 1;
+}
+.factions-total-label {
+  font-size: 11px;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-top: 4px;
+}
+
+/* Current status cards grid */
+.factions-current-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 16px;
+  margin-bottom: 32px;
+}
+
+.factions-current-card {
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  border-top: 3px solid var(--faction-color, var(--border));
+  background: linear-gradient(180deg, color-mix(in srgb, var(--faction-color, #ffffff) 5%, transparent) 0%, rgba(18, 21, 32, 0.7) 100%);
+}
+
+.factions-current-point {
+  font-size: 14px;
+  color: var(--text-secondary);
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.factions-current-owner {
+  font-size: 24px;
+  font-weight: 800;
+  color: var(--faction-color, var(--text-primary));
+}
+
+.factions-current-owner.free {
+  color: var(--text-muted);
+}
+
+.factions-current-dur {
+  font-size: 13px;
+  color: var(--text-muted);
+  font-family: 'JetBrains Mono', monospace;
+}
+
+/* Stat cards grid */
+.factions-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: 14px;
+  margin-bottom: 24px;
+}
+
+.factions-stat-card {
+  padding: 20px 16px;
+  text-align: center;
+  cursor: pointer;
+  position: relative;
+  transition: all 0.2s;
+  border-color: var(--border);
+}
+.factions-stat-card:hover {
+  border-color: var(--faction-color, var(--accent-purple));
+  box-shadow: 0 0 20px color-mix(in srgb, var(--faction-color, #8b5cf6) 20%, transparent);
+  transform: translateY(-2px);
+}
+.factions-stat-card.active {
+  border-color: var(--faction-color, var(--accent-purple));
+  background: color-mix(in srgb, var(--faction-color, #8b5cf6) 8%, transparent);
+  box-shadow: 0 0 24px color-mix(in srgb, var(--faction-color, #8b5cf6) 25%, transparent);
+}
+
+.factions-stat-rank {
+  position: absolute;
+  top: 10px;
+  left: 12px;
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--text-muted);
+}
+.factions-stat-emoji { font-size: 28px; line-height: 1; margin-bottom: 6px; }
+.factions-stat-name  { font-size: 13px; font-weight: 600; color: var(--text-primary); margin-bottom: 8px; }
+.factions-stat-count { font-size: 28px; font-weight: 800; color: var(--faction-color, var(--accent-purple)); line-height: 1; }
+.factions-stat-label { font-size: 10px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 10px; }
+
+.factions-stat-bar {
+  height: 3px;
+  background: var(--border);
+  border-radius: 999px;
+  margin: 8px 0 4px;
+  overflow: hidden;
+}
+.factions-stat-bar-fill {
+  height: 100%;
+  background: var(--faction-color, var(--accent-purple));
+  border-radius: 999px;
+  transition: width 0.6s ease;
+}
+.factions-stat-pct {
+  font-size: 11px;
+  color: var(--text-muted);
+  font-family: 'JetBrains Mono', monospace;
+}
+
+/* Filter pills */
+.factions-filter {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+}
+.factions-pill {
+  padding: 6px 16px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--bg-card);
+  color: var(--text-secondary);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s;
+  font-family: 'Inter', sans-serif;
+}
+.factions-pill:hover {
+  border-color: var(--faction-color, var(--accent-purple));
+  color: var(--text-primary);
+}
+.factions-pill.active {
+  background: color-mix(in srgb, var(--faction-color, #8b5cf6) 15%, transparent);
+  border-color: var(--faction-color, var(--accent-purple));
+  color: var(--text-primary);
+}
+
+/* Feed */
+.factions-feed {
+  overflow: hidden;
+}
+
+.factions-feed-row {
+  display: grid;
+  grid-template-columns: 160px 1fr 60px 70px 110px;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 20px;
+  border-bottom: 1px solid var(--border);
+  animation: fade-in 0.3s ease forwards;
+  opacity: 0;
+  transition: background 0.15s;
+}
+.factions-feed-row:last-child { border-bottom: none; }
+.factions-feed-row:hover { background: var(--bg-card-hover); }
+
+.factions-feed-faction {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.factions-feed-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--faction-color, var(--accent-purple));
+  flex-shrink: 0;
+  box-shadow: 0 0 6px var(--faction-color, var(--accent-purple));
+}
+.factions-feed-name {
+  font-weight: 600;
+  font-size: 14px;
+  color: var(--text-primary);
+}
+.factions-feed-point {
+  font-size: 13px;
+  color: var(--text-secondary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.factions-feed-dur {
+  font-size: 12px;
+  color: var(--text-muted);
+  font-family: 'JetBrains Mono', monospace;
+}
+.factions-feed-time {
+  font-size: 12px;
+  color: var(--text-muted);
+  text-align: right;
+}
+
+@media (max-width: 640px) {
+  .factions-feed-row {
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: auto auto;
+  }
+  .factions-feed-dur, .factions-feed-time { font-size: 11px; }
+  .factions-stats-grid { grid-template-columns: repeat(2, 1fr); }
+}
